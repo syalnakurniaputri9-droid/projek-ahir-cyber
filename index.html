@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070907" />
+    <title>TRANSCIPHER — Transposition Cipher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise" aria-hidden="true"></div>
+    <canvas id="matrixRain" class="matrix-rain" aria-hidden="true"></canvas>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+    <header class="nav-shell">
+      <a class="brand" href="#beranda" aria-label="TRANSCIPHER beranda">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>TRANSCIPHER</span>
+      </a>
+      <nav aria-label="Navigasi utama">
+        <a class="active" href="#beranda">01 / BERANDA</a>
+        <a href="#konsep">02 / KONSEP</a>
+        <a href="#analisis">03 / ANALISIS</a>
+        <a href="#simulator">04 / LABORATORIUM</a>
+      </nav>
+      <span class="status"><i></i> SISTEM AKTIF</span>
+      <button class="theme-button" id="themeButton" type="button" title="Ganti mode warna" aria-label="Ganti mode warna">
+        <span></span>
+      </button>
+      <button class="menu-button" id="menuButton" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="beranda">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span>MODUL KRIPTOGRAFI</span> / 2026</p>
+          <h1>TRANSPOSITION<br /><em>CIPHER</em></h1>
+          <p class="lead">Mengubah posisi setiap karakter tanpa mengganti nilainya. Pesan tetap utuh; susunannya menjadi rahasia.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#simulator">COBA ALGORITMA <span>↗</span></a>
+            <a class="button button-ghost" href="#konsep">PELAJARI KONSEP</a>
+          </div>
+        </div>
+
+        <div class="cipher-card reveal" aria-label="Visualisasi sandi">
+          <div class="card-head">
+            <span>01 // BERANDA // VISUALISASI SANDI</span>
+            <button class="card-status" id="matrixPlay" type="button" aria-label="Putar ulang visualisasi">LANGSUNG ↻</button>
+          </div>
+          <div class="matrix" id="heroMatrix"></div>
+          <div class="card-flow">
+            <div>
+              <span>TEKS ASLI</span>
+              <strong>R A H A S I A</strong>
+            </div>
+            <span class="flow-arrow">→</span>
+            <div>
+              <span>HASIL</span>
+              <strong>R I A A H A S</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="protocol" id="konsep">
+        <div class="section-heading reveal">
+          <p class="section-index">02 // KONSEP // ALUR PROSES</p>
+          <h2>Cara Kerja<br />Transposition Cipher</h2>
+        </div>
+
+        <div class="steps">
+          <article class="step reveal active" data-step="1">
+            <div class="step-number">02.1</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32M8 24h32M8 36h32M16 8v32M32 8v32" /></svg>
+            </div>
+            <h3>Susun dalam Matriks</h3>
+            <p>Teks dimasukkan ke dalam baris dan kolom berdasarkan kunci yang ditentukan.</p>
+            <span class="tag">02.1 // PEMETAAN MATRIKS</span>
+          </article>
+          <article class="step reveal" data-step="2">
+            <div class="step-number">02.2</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h28M10 24h28M10 36h28M14 8l12 28M34 8L22 36" /></svg>
+            </div>
+            <h3>Tentukan Urutan Baca</h3>
+            <p>Kolom atau jalur baca diubah sesuai kunci. Huruf tidak mengalami substitusi.</p>
+            <span class="tag">02.2 // URUTAN POSISI</span>
+          </article>
+          <article class="step reveal" data-step="3">
+            <div class="step-number">02.3</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="32" height="32" rx="2" /><path d="M16 32V16h16v16M16 24h16M24 16v16" /></svg>
+            </div>
+            <h3>Baca Hasil Teks Terkode</h3>
+            <p>Keluaran dibaca dari urutan baru dan siap dikirim sebagai teks tersandi.</p>
+            <span class="tag">02.3 // HASIL TEKS TERKODE</span>
+          </article>
+          <article class="step reveal" data-step="4">
+            <div class="step-number">02.4</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M12 20l12-12 12 12M12 36h24" /></svg>
+            </div>
+            <h3>Balikkan dengan Kunci</h3>
+            <p>Proses dekripsi menempatkan setiap karakter kembali ke posisi asalnya.</p>
+            <span class="tag">02.4 // PEMULIHAN TEKS</span>
+          </article>
+        </div>
+        <div class="step-detail reveal" id="stepDetail">
+          <span>02.1 // SUSUN MATRIKS</span>
+          <p>Isi teks disusun menjadi baris matriks agar posisi setiap karakter dapat dilacak secara deterministik.</p>
+          <div class="detail-grid" aria-hidden="true">
+            <i>R</i><i>A</i><i>H</i><i>A</i><i>S</i><i>I</i><i>A</i>
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis" id="analisis">
+        <div class="analysis-heading reveal">
+          <div>
+            <p class="section-index">03 // ANALISIS // PESAN &amp; KUNCI</p>
+            <h2>Analisis Pesan<br />Sebelum Diproses</h2>
+          </div>
+          <button class="random-button" id="randomButton" type="button">ACAK CONTOH <span>⟳</span></button>
+        </div>
+
+        <div class="analysis-grid">
+          <article class="metric-card reveal">
+            <div class="metric-head"><span>PANJANG DATA</span><b id="lengthSignal">14</b></div>
+            <div class="length-bars" id="lengthBars" aria-label="Visualisasi panjang teks"></div>
+            <small><i></i> Karakter aktif</small>
+          </article>
+
+          <article class="metric-card reveal">
+            <div class="metric-head"><span>FREKUENSI KARAKTER</span><b id="frequencySignal">LANGSUNG</b></div>
+            <div class="frequency-chart" id="frequencyChart" aria-label="Grafik frekuensi karakter"></div>
+          </article>
+
+          <article class="metric-card reveal">
+            <div class="metric-head"><span>ESTIMASI KEACAKAN</span><b id="entropyValue">3.52</b></div>
+            <div class="entropy-ring" id="entropyRing">
+              <span><strong id="entropyPercent">44</strong><small>%</small></span>
+            </div>
+            <small><i></i> Estimasi keacakan karakter</small>
+          </article>
+
+          <article class="metric-card reveal">
+            <div class="metric-head"><span>STATUS KUNCI</span><b id="keyStatus">SIAP</b></div>
+            <div class="key-strength">
+              <div class="strength-track"><span id="strengthBar"></span></div>
+              <strong id="strengthLabel">KUAT</strong>
+              <small id="strengthDetail">5 karakter unik</small>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="foundation" id="simulator">
+        <div class="foundation-copy reveal">
+          <p class="section-index">04 // LABORATORIUM // UJI ALGORITMA</p>
+          <h2>Laboratorium<br />Uji Algoritma</h2>
+          <blockquote>“Keamanan bukanlah menghapus informasi, melainkan mengatur ulang posisinya.”</blockquote>
+
+          <div class="method-list">
+            <button class="method-card active" data-method="columnar" type="button">
+              <b>04.1</b>
+              <span><strong>Columnar Transposition</strong><small>Menulis baris demi baris, lalu membaca berdasarkan urutan kunci.</small></span>
+            </button>
+            <button class="method-card" data-method="rail" type="button">
+              <b>04.2</b>
+              <span><strong>Rail Fence</strong><small>Menyusun karakter dalam pola zig-zag lintasan kereta api.</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tool reveal">
+          <div class="tool-tabs" role="tablist">
+            <button class="tab active" data-method="columnar" role="tab" aria-selected="true">04.1 / COLUMNAR TRANSPOSITION</button>
+            <button class="tab" data-method="rail" role="tab" aria-selected="false">04.2 / RAIL FENCE</button>
+          </div>
+          <div class="preset-row" aria-label="Contoh teks">
+            <span>CONTOH</span>
+            <button type="button" data-preset="RAHASIA NEGARA">RAHASIA</button>
+            <button type="button" data-preset="WEAREDISCOVERED">KLASIK</button>
+            <button type="button" data-preset="SERANG Fajar 09:30">JADWAL</button>
+          </div>
+
+          <label for="plainText">TEKS MASUKAN</label>
+          <textarea id="plainText" rows="3" maxlength="180">RAHASIA NEGARA</textarea>
+          <div class="input-meta"><span id="charCount">14 KARAKTER</span><button id="swapButton" type="button">TUKAR TEKS <span>⇄</span></button></div>
+
+          <div class="tool-options">
+            <div>
+              <label id="keyLabel" for="keyInput">KUNCI</label>
+              <input id="keyInput" value="KUNCI" maxlength="12" />
+            </div>
+            <div>
+              <label for="modeSelect">MODE</label>
+              <select id="modeSelect">
+                <option value="encrypt">KODEKAN</option>
+                <option value="decrypt">URAIKAN</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="run-button" id="runButton">PROSES PESAN <span>↗</span></button>
+
+          <label for="resultText">HASIL KELUARAN</label>
+          <div class="result-box">
+            <output id="resultText">ANASERIGH RAAA</output>
+            <button id="copyButton" title="Salin hasil" aria-label="Salin hasil">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1"/><path d="M16 8V5H5v11h3"/></svg>
+            </button>
+          </div>
+          <div class="process-status" id="processStatus"><i></i><span>SIAP DIPROSES</span></div>
+          <div class="process-map" id="processMap" aria-label="Peta proses sandi"></div>
+          <button class="auto-process" id="autoProcess" type="button" aria-pressed="true"><i></i> PEMROSESAN LANGSUNG <span>NYALA</span></button>
+          <div class="tool-actions">
+            <button id="compareButton" type="button">BANDINGKAN ALGORITMA <span>⇄</span></button>
+            <button id="exportButton" type="button">EKSPOR HASIL <span>↓</span></button>
+          </div>
+          <div class="history-panel">
+            <div class="history-head"><span>RIWAYAT SESI</span><button id="clearHistory" type="button">BERSIHKAN</button></div>
+            <div id="historyList" class="history-list"><span class="empty-history">Belum ada hasil</span></div>
+          </div>
+        </div>
+        <div class="method-compare reveal">
+          <div class="compare-head">
+            <span>04.3 // PERBANDINGAN ALGORITMA</span>
+            <span>CATATAN KRIPTOGRAFI</span>
+          </div>
+          <div class="compare-grid">
+            <div><b>COLUMNAR TRANSPOSITION</b><span>Fleksibel dengan kunci alfabet</span><strong>SEDANG</strong></div>
+            <div><b>RAIL FENCE</b><span>Pola zig-zag tanpa substitusi</span><strong>CEPAT</strong></div>
+            <div><b>TINGKAT KEAMANAN</b><span>Cocok untuk pembelajaran</span><strong>RENDAH</strong></div>
+          </div>
+        </div>
+        <div class="comparison-output reveal" id="comparisonOutput" hidden>
+          <div><span>COLUMNAR TRANSPOSITION</span><output id="columnarComparison">—</output></div>
+          <div><span>RAIL FENCE</span><output id="railComparison">—</output></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand footer-logo" href="#beranda"><span class="brand-mark" aria-hidden="true"></span><span>TRANSCIPHER</span></a>
+          <p>Laboratorium transposition cipher interaktif untuk mempelajari penyusunan ulang karakter dan pola matriks.</p>
+          <div class="footer-status"><i></i> STATUS PROTOKOL: <b>AKTIF &amp; EDUKATIF</b></div>
+        </div>
+
+        <div class="footer-links">
+          <h3>NAVIGASI</h3>
+          <a href="#beranda">01 / BERANDA</a>
+          <a href="#konsep">02 / KONSEP</a>
+          <a href="#analisis">03 / ANALISIS</a>
+          <a href="#simulator">04 / LABORATORIUM</a>
+        </div>
+
+        <div class="footer-specs">
+          <h3>SPESIFIKASI</h3>
+          <span>04.1 ALGORITMA: COLUMNAR TRANSPOSITION</span>
+          <span>04.2 ALGORITMA: RAIL FENCE</span>
+          <span>MODE LABORATORIUM: KODEKAN / URAIKAN</span>
+          <span>FORMAT: TEKS / ANGKA</span>
+          <span>PENYIMPANAN: SESI LOKAL</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>* Modul ini ditujukan untuk pembelajaran kriptografi klasik. Sandi transposisi tidak setara dengan algoritma enkripsi modern.</p>
+        <span>&copy; 2026 TRANSCIPHER. HAK CIPTA DILINDUNGI.</span>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
